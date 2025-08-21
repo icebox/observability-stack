@@ -1,0 +1,20 @@
+flowchart TD
+    subgraph Observability
+        P[Prometheus] -->|metrics| G[Grafana]
+        L[Loki] -->|logs| G[Grafana]
+    end
+
+    subgraph AppServices[Your App + DBs]
+        API[API Server]
+        DB1[MongoDB]
+        DB2[Postgres]
+        DB3[Redis]
+        DB4[MySQL]
+    end
+
+    API -->|metrics endpoint| P
+    API -->|logs| L
+    DB1 -->|metrics exporter| P
+    DB2 -->|metrics exporter| P
+    DB3 -->|metrics exporter| P
+    DB4 -->|metrics exporter| P

@@ -1,0 +1,54 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    env: ${ENVIRONMENT}
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["prometheus:9090"]
+
+  - job_name: loki
+    static_configs:
+      - targets: ["loki:3100"]
+
+  - job_name: tempo
+    static_configs:
+      - targets: ["tempo:3200"]
+
+  # Optional exporters (add profiles and these targets will be reachable)
+  - job_name: mongodb-exporter
+    static_configs:
+      - targets: ["mongodb-exporter:9216"]
+
+  - job_name: redis-exporter
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+
+  - job_name: postgres-exporter
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: mysql-exporter
+    static_configs:
+      - targets: ["mysql-exporter:9104"]
+
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+
+# --- OPTIONAL: mirror metrics to managed Prometheus (Grafana Cloud) ---
+# remote_write:
+#   - url: ${GC_PROM_REMOTE_WRITE_URL}
+#     basic_auth:
+#       username: ${GC_METRICS_INSTANCE_ID}
+#       password: ${GC_API_TOKEN}
+#     write_relabel_configs:
+#       - action: replace
+#         target_label: origin
+#         replacement: local-dev
